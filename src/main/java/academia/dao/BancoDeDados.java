@@ -11,7 +11,6 @@ import java.sql.SQLException;
 import java.sql.Statement;
 import java.time.LocalDate;
 
-/** Cria as tabelas na primeira execucao e cadastra alguns dados de exemplo. */
 public final class BancoDeDados {
 
     private BancoDeDados() {

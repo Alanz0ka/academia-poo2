@@ -15,7 +15,6 @@ import java.awt.event.ActionListener;
 import java.util.ArrayList;
 import java.util.List;
 
-/** Aba de cadastro de instrutores: incluir, alterar, excluir e consultar. */
 public class PainelInstrutores extends JPanel {
 
     private InstrutorDAO dao = new InstrutorDAO();
@@ -70,7 +69,6 @@ public class PainelInstrutores extends JPanel {
         btnTodos = new JButton("Todos");
         btnTodos.setBounds(740, 90, 75, 28);
 
-        // tabela que o usuario nao consegue editar na mao
         modelo = new DefaultTableModel(
                 new String[]{"ID", "Nome", "CPF", "Telefone", "Especialidade"}, 0) {
             @Override
@@ -235,7 +233,6 @@ public class PainelInstrutores extends JPanel {
         tabela.clearSelection();
     }
 
-    /** Recarrega a tabela com todos os instrutores do banco. */
     public void atualizar() {
         try {
             mostrar(dao.listar());

@@ -22,19 +22,15 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-/** Aba de cadastro de alunos: incluir, alterar, excluir e consultar. */
 public class PainelAlunos extends JPanel {
 
     private AlunoDAO alunoDAO = new AlunoDAO();
     private InstrutorDAO instrutorDAO = new InstrutorDAO();
 
-    // linhas que estao na tabela agora (a linha N da tabela e o aluno N da lista)
     private List<Aluno> alunosNaTabela = new ArrayList<>();
-    // id do instrutor -> nome, para mostrar o nome na tabela em vez do numero
     private Map<Integer, String> nomesInstrutores = new HashMap<>();
     private Aluno selecionado = null;
 
-    // item que representa "nenhum instrutor" no combo
     private final Instrutor semInstrutor = new Instrutor(0, "(sem instrutor)", "", "", "");
     private final DateTimeFormatter formatoData = DateTimeFormatter.ofPattern("dd/MM/yyyy");
 
@@ -195,7 +191,6 @@ public class PainelAlunos extends JPanel {
         txtCpf.setText(Validador.formatarCpf(a.getCpf()));
         txtTelefone.setText(Validador.formatarTelefone(a.getTelefone()));
         cbPlano.setSelectedItem(a.getPlano());
-        // procura no combo o instrutor com o mesmo id
         cbInstrutor.setSelectedItem(semInstrutor);
         for (int i = 0; i < cbInstrutor.getItemCount(); i++) {
             if (cbInstrutor.getItemAt(i).getId() == a.getInstrutorId()) {
@@ -214,7 +209,6 @@ public class PainelAlunos extends JPanel {
         } catch (AcademiaException ex) {
             mostrarErro(ex);
         } finally {
-            // roda com ou sem erro: a tabela sempre volta a refletir o banco
             atualizar();
         }
     }
@@ -273,7 +267,6 @@ public class PainelAlunos extends JPanel {
         tabela.clearSelection();
     }
 
-    /** Recarrega o combo de instrutores e a tabela com os dados atuais do banco. */
     public void atualizar() {
         try {
             carregarInstrutores();

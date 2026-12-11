@@ -20,10 +20,6 @@ import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-/**
- * Testes que usam o MySQL de verdade. Se o banco não estiver rodando (iniciar-banco.sh),
- * eles são ignorados em vez de falhar. Cada teste apaga o que criou.
- */
 class BancoTest {
 
     private final AlunoDAO alunoDAO = new AlunoDAO();
@@ -89,7 +85,6 @@ class BancoTest {
     @Test
     void excluirInstrutorDeixaOAlunoSemInstrutor() throws AcademiaException {
         Instrutor ins = new Instrutor(0, "Instrutor Teste", "52998224726", "82911112222", "Yoga");
-        // CPF acima so serve para este teste; o banco nao valida os digitos (quem valida e o Validador)
         instrutorDAO.inserir(ins);
         Aluno a = new Aluno(0, "Aluno do Instrutor", "16899535010", "82933334444", Plano.MENSAL, ins.getId(), LocalDate.now());
         alunoDAO.inserir(a);

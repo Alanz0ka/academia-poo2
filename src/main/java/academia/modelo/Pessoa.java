@@ -3,10 +3,6 @@ package academia.modelo;
 import academia.excecao.DadosInvalidosException;
 import academia.util.Validador;
 
-/**
- * Classe abstrata: nao existe "uma pessoa" solta na academia, ela e sempre
- * um Aluno ou um Instrutor. Os dados comuns ficam aqui.
- */
 public abstract class Pessoa {
 
     private int id;
@@ -21,10 +17,8 @@ public abstract class Pessoa {
         this.telefone = telefone;
     }
 
-    // metodo abstrato: cada filho diz qual e o seu papel
     public abstract String getPapel();
 
-    // metodo final: nenhum filho pode mudar a regra de validacao
     public final void validar() throws DadosInvalidosException {
         Validador.validarNome(nome);
         Validador.validarCpf(cpf);

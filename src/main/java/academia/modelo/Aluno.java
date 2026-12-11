@@ -5,7 +5,7 @@ import java.time.LocalDate;
 public class Aluno extends Pessoa implements Cobravel {
 
     private Plano plano;
-    private int instrutorId; // 0 = sem instrutor
+    private int instrutorId;
     private LocalDate dataMatricula;
 
     public Aluno(int id, String nome, String cpf, String telefone,

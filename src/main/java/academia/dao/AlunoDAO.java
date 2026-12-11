@@ -114,7 +114,6 @@ public class AlunoDAO implements Crud<Aluno> {
         return lista;
     }
 
-    // o mesmo preenchimento serve para INSERT e UPDATE (os 6 primeiros parametros sao iguais)
     private void preencher(PreparedStatement ps, Aluno a) throws SQLException {
         ps.setString(1, a.getNome().trim());
         ps.setString(2, a.getCpf());
@@ -129,7 +128,6 @@ public class AlunoDAO implements Crud<Aluno> {
     }
 
     private Aluno montar(ResultSet rs) throws SQLException {
-        // getInt devolve 0 quando o campo e NULL, que e o nosso "sem instrutor"
         LocalDate data = rs.getDate("data_matricula").toLocalDate();
         return new Aluno(rs.getInt("id"), rs.getString("nome"), rs.getString("cpf"),
                 rs.getString("telefone"), Plano.valueOf(rs.getString("plano")),

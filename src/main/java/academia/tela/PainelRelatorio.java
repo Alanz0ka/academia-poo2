@@ -22,7 +22,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.TreeMap;
 
-/** Aba com o resumo da academia. Usa List, Map, EnumMap, TreeMap e Comparator. */
 public class PainelRelatorio extends JPanel {
 
     private AlunoDAO alunoDAO = new AlunoDAO();
@@ -65,13 +64,11 @@ public class PainelRelatorio extends JPanel {
     }
 
     private String montarRelatorio(List<Aluno> alunos, List<Instrutor> instrutores) {
-        // 1) alunos por plano: EnumMap, comeca com zero em todos os planos
         Map<Plano, Integer> porPlano = new EnumMap<>(Plano.class);
         for (Plano p : Plano.values()) {
             porPlano.put(p, 0);
         }
 
-        // 2) alunos por instrutor: TreeMap deixa os nomes em ordem alfabetica
         Map<Integer, String> nomes = new HashMap<>();
         Map<String, Integer> porInstrutor = new TreeMap<>();
         for (Instrutor i : instrutores) {
@@ -80,7 +77,6 @@ public class PainelRelatorio extends JPanel {
         }
         porInstrutor.put("(sem instrutor)", 0);
 
-        // 3) cobrancas: a lista guarda Cobravel (a interface), nao Aluno
         List<Cobravel> cobrancas = new ArrayList<>();
         double receita = 0;
 
@@ -94,7 +90,6 @@ public class PainelRelatorio extends JPanel {
             receita += c.calcularMensalidade();
         }
 
-        // 4) ranking de mensalidade: da maior para a menor, empate pelo nome
         List<Aluno> ranking = new ArrayList<>(alunos);
         Collections.sort(ranking, new Comparator<Aluno>() {
             @Override
