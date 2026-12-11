@@ -2,15 +2,10 @@ package academia.util;
 
 import academia.excecao.DadosInvalidosException;
 
-/**
- * Classe final (ninguem herda dela) com metodos static: nao precisa de objeto,
- * e so chamar Validador.validarCpf(...).
- */
 public final class Validador {
 
     private static final int TAMANHO_CPF = 11;
 
-    // construtor privado: a classe so tem metodos static, entao nao faz sentido criar objeto
     private Validador() {
     }
 
@@ -32,7 +27,6 @@ public final class Validador {
         if (c.length() != TAMANHO_CPF) {
             throw new DadosInvalidosException("O CPF deve ter 11 dígitos.");
         }
-        // 111.111.111-11 passa na conta, mas nao e um CPF de verdade
         boolean todosIguais = true;
         for (int i = 1; i < c.length(); i++) {
             if (c.charAt(i) != c.charAt(0)) {
@@ -47,7 +41,6 @@ public final class Validador {
         }
     }
 
-    // calcula um digito verificador usando as 'quantidade' primeiras posicoes
     private static int calcularDigito(String cpf, int quantidade) {
         int soma = 0;
         for (int i = 0; i < quantidade; i++) {

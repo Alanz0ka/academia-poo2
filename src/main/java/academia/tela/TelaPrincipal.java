@@ -4,7 +4,6 @@ import javax.swing.*;
 import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
 
-/** Janela principal com as tres abas. */
 public class TelaPrincipal extends JFrame {
 
     private JTabbedPane abas;
@@ -28,7 +27,6 @@ public class TelaPrincipal extends JFrame {
         abas.addTab("Instrutores", painelInstrutores);
         abas.addTab("Relatório", painelRelatorio);
 
-        // ao trocar de aba, recarrega os dados dela (ex.: instrutor novo aparece no combo dos alunos)
         abas.addChangeListener(new ChangeListener() {
             @Override
             public void stateChanged(ChangeEvent e) {

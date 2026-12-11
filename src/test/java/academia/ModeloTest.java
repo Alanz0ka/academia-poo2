@@ -25,7 +25,7 @@ class ModeloTest {
     @Test
     void alunoEUmaPessoaECobravel() {
         Aluno a = new Aluno(0, "Teste Modelo", "39053344705", "82900000000", Plano.MENSAL, 0, LocalDate.now());
-        Cobravel c = a; // Aluno implementa a interface Cobravel
+        Cobravel c = a;
         assertEquals("Aluno", a.getPapel());
         assertTrue(c.resumoCobranca().contains("120"));
     }
